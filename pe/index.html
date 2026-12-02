@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>전담일지</title>
-<meta name="theme-color" content="#1f6feb">
+<meta name="theme-color" content="#f0f1f0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -17,16 +17,18 @@
 .share-mode .tabs button[data-view="year"],.share-mode .tabs button[data-view="week"]{display:block!important}
 .share-mode #progCard .hint,.share-mode .tip,.share-mode #emptyHint,.share-mode #capNote,.share-mode #storeWarn{display:none!important}
 :root{
-  --bg:#f4f7fc; --panel:#ffffff; --ink:#1d2a3e; --muted:#64748b;
-  --line:#dbe4f0; --line2:#eef3f9; --accent:#4668d7; --accent-soft:#edf2ff;
-  --danger:#cf4b57; --shadow:0 2px 5px rgba(35,54,83,.06), 0 10px 28px rgba(35,54,83,.055);
-  --r:15px;
+  --bg:#f6f6f5; --panel:#ffffff; --ink:#1f2328; --muted:#5d6166;
+  --line:#dadbd9; --line2:#efefee; --accent:#2f5fb3; --accent-soft:#e9eef8;
+  --side:#f0f1f0; --hover:#e4e6e4;
+  --danger:#cf4b57; --shadow:0 8px 24px rgba(0,0,0,.12);
+  --r:8px;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#111927; --panel:#182234; --ink:#edf3ff; --muted:#9caec5;
-    --line:#2b3950; --line2:#202d40; --accent:#8ea8ff; --accent-soft:#25385f;
-    --shadow:0 2px 6px rgba(0,0,0,.34), 0 10px 28px rgba(0,0,0,.2);
+    --bg:#161718; --panel:#1e1f21; --ink:#ececea; --muted:#a3a6a9;
+    --line:#35373a; --line2:#27292b; --accent:#8fb0f0; --accent-soft:#263449;
+    --side:#1a1b1d; --hover:#2b2d30;
+    --shadow:0 8px 24px rgba(0,0,0,.45);
   }
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -93,7 +95,7 @@ main{max-width:1180px;margin:0 auto;padding:16px}
   .tabs button:hover{background:var(--line2);color:var(--ink)}
   .tabs button.on{
     background:var(--accent-soft);color:var(--accent);box-shadow:none;
-    box-shadow:inset 3px 0 0 var(--accent)
+    box-shadow:none
   }
   #saveState{margin-top:auto;padding:12px 5px 0;text-align:left;min-width:0}
 }
@@ -283,7 +285,7 @@ th{font-size:12px;color:var(--muted);font-weight:700;background:var(--line2)}
   .mobile-week-lesson,.mobile-week-add{width:100%;border:0;background:var(--panel);text-align:left;
     display:block;padding:10px 12px;border-bottom:1px solid var(--line2)}
   .mobile-week-lesson:last-child,.mobile-week-add:last-child{border-bottom:0}
-  .mobile-week-lesson{box-shadow:inset 4px 0 0 var(--c)}
+  .mobile-week-lesson{box-shadow:none}
   .mobile-week-lesson.dead{opacity:.5}
   .mobile-week-lesson strong{display:block;font-size:16px;line-height:1.35;margin-top:2px}
   .mobile-week-meta,.mobile-week-lesson small{display:block;font-size:11.5px;color:var(--muted)}
@@ -352,7 +354,7 @@ th{font-size:12px;color:var(--muted);font-weight:700;background:var(--line2)}
   .slot .content{font-size:14px}
 }
 .slot.filled{background:color-mix(in srgb,var(--c) 10%,var(--panel));
-  box-shadow:inset 3px 0 0 var(--c)}
+  border:1px solid color-mix(in srgb,var(--c) 50%,var(--panel))}
 .slot.dead{opacity:.55}
 .slot.dead .big{text-decoration:line-through}
 
@@ -399,14 +401,13 @@ body.grade-drag-active,body.grade-drag-active *{cursor:grabbing!important;user-s
 .grade-drag:active{cursor:grabbing;color:var(--accent)}
 #gradeTable tr.current-grade-lesson td{background:var(--accent-soft)}
 #gradeTable tr.current-grade-lesson .grade-place{background:color-mix(in srgb,var(--place-color) 28%,var(--accent-soft))}
-#gradeTable tr.current-grade-lesson td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 #gradeTable input,#gradeTable select{width:100%;border:1px solid transparent;background:none;
   border-radius:6px;padding:5px 7px;font-size:13.5px}
 #gradeTable input:hover,#gradeTable select:hover{border-color:var(--line)}
 #gradeTable input:focus,#gradeTable select:focus{border-color:var(--accent);background:var(--panel);outline:none}
 #gradeTable .gh{text-align:center;font-weight:800;color:var(--accent);font-size:13px}
 #gradeTable .grade-place{padding:3px;background:color-mix(in srgb,var(--place-color) 16%,var(--panel));
-  border-left:4px solid var(--place-color);print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  print-color-adjust:exact;-webkit-print-color-adjust:exact}
 .grade-place-button{display:block;width:100%;min-height:48px;padding:5px 3px;border:0;
   border-radius:6px;background:transparent;color:var(--ink);font-weight:800}
 .grade-place-button small{display:block;font-size:10.5px;font-weight:500;white-space:nowrap}
@@ -559,50 +560,55 @@ tr.dead .ord{text-decoration:line-through}
 .account-controls .btn{font-size:11px;padding:3px 7px}
 @media(max-width:560px){#cloudAccount{max-width:180px}.account-controls{padding:4px 12px}}
 
-/* ---------- visual refresh: calm school planner ---------- */
-body{
-  background:
-    radial-gradient(900px 420px at 82% -120px,color-mix(in srgb,var(--accent) 10%,transparent),transparent 70%),
-    radial-gradient(600px 360px at -8% 22%,color-mix(in srgb,#48b7a1 6%,transparent),transparent 72%),
-    var(--bg);
-}
-button,input,select,textarea{transition:border-color .16s ease,background-color .16s ease,box-shadow .16s ease,transform .16s ease}
-.topbar{background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(14px)}
-.brand .mark{border-radius:11px;background:linear-gradient(145deg,#5c7bf0,var(--accent));box-shadow:0 7px 16px color-mix(in srgb,var(--accent) 28%,transparent);font-weight:800}
-.tabs{padding:4px;background:color-mix(in srgb,var(--line2) 82%,var(--panel))}
-.tabs button{letter-spacing:-.15px}
-.tabs button.on{background:var(--accent-soft);color:var(--accent);box-shadow:none;font-weight:800}
-.card{border-color:color-mix(in srgb,var(--line) 88%,var(--accent));box-shadow:var(--shadow)}
-.card > h2{padding:14px 17px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 4%,var(--panel)),var(--panel) 42%);font-size:14.5px}
+/* ---------- 화면 정리: 평평한 면, 무채색 바탕, 강조색은 선택된 것과 주요 버튼에만 ----------
+   빛 번짐 배경, 흐림, 그라데이션, 떠오르는 버튼, 왼쪽 색 줄, 큰 둥글기·그림자는 쓰지 않는다. */
+body{background:var(--bg)}
+.topbar{background:var(--side)}
+.card,.wgrid{border-color:var(--line);box-shadow:none}
+.card > h2{padding:14px 17px;font-size:14.5px}
 .btn{border-color:var(--line);font-weight:700}
-.btn:hover{box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 13%,transparent);transform:translateY(-1px)}
-.btn.primary{background:linear-gradient(135deg,#5878ec,var(--accent));border-color:transparent;box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 23%,transparent)}
-input[type=text],input[type=date],input[type=time],input[type=number],select,textarea{border-color:var(--line);background:color-mix(in srgb,var(--panel) 97%,var(--accent-soft))}
-input[type=text]:focus,input[type=date]:focus,input[type=time]:focus,input[type=number]:focus,select:focus,textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent)}
-th{background:color-mix(in srgb,var(--accent) 5%,var(--line2));color:var(--muted)}
-.nav{border-color:var(--line);box-shadow:none;background:color-mix(in srgb,var(--panel) 92%,var(--line2))}
-.wgrid{border-color:var(--line);border-radius:16px;box-shadow:var(--shadow)}
-.wgrid th{background:color-mix(in srgb,var(--accent) 6%,var(--line2))}
-.wgrid td{border-color:color-mix(in srgb,var(--line) 80%,var(--panel))}
-.slot{border-radius:10px;padding:9px}
-.slot.filled{background:color-mix(in srgb,var(--c) 12%,var(--panel));box-shadow:inset 4px 0 0 var(--c)}
-.slot.filled:hover{background:color-mix(in srgb,var(--c) 18%,var(--panel))}
+.btn:hover{border-color:var(--muted);color:var(--ink);background:var(--line2)}
+.btn.primary:hover{background:var(--accent);border-color:var(--accent);color:#fff;opacity:.88}
+.btn:focus-visible,.tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+input[type=text],input[type=date],input[type=time],input[type=number],select,textarea{border-color:var(--line);background:var(--panel)}
+input[type=text]:focus,input[type=date]:focus,input[type=time]:focus,input[type=number]:focus,select:focus,textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+th{background:var(--line2);color:var(--muted)}
+.nav{border-color:var(--line);box-shadow:none;background:var(--panel)}
+.wgrid{border-radius:var(--r)}
+.wgrid th{background:var(--line2)}
+.wgrid td{border-color:var(--line2)}
+/* 수업 칸: 장소 색은 옅은 바탕과 테두리로 (왼쪽 색 줄 없음) */
+.slot{border-radius:6px;padding:9px}
+.slot.filled{background:color-mix(in srgb,var(--c) 14%,var(--panel));box-shadow:none;
+  border:1px solid color-mix(in srgb,var(--c) 50%,var(--panel))}
+.slot.filled:hover{background:color-mix(in srgb,var(--c) 22%,var(--panel))}
 .slot .content{letter-spacing:-.3px}
-.ygrid{border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-.ygrid thead th,.ygrid tbody th{background:color-mix(in srgb,var(--accent) 5%,var(--line2))}
+.ygrid{border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.ygrid thead th,.ygrid tbody th{background:var(--line2)}
 .pitem,.team,.rname,.namepick button{box-shadow:none;border-color:var(--line)}
-.pitem:hover,.team:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:0 7px 18px rgba(35,54,83,.07)}
-@media(min-width:800px){
-  .topbar{background:color-mix(in srgb,var(--panel) 92%,var(--accent-soft));box-shadow:8px 0 28px rgba(35,54,83,.035)}
-  .brand{padding-bottom:18px}
-  .tabs button{border-radius:10px;padding:10px 12px}
-  .tabs button.on{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
-  .tabs button:hover{background:color-mix(in srgb,var(--accent) 7%,var(--panel))}
+.pitem:hover,.team:hover{border-color:var(--muted);box-shadow:none}
+.login-welcome{border-color:var(--line)!important;background:var(--panel)!important}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .btn.primary,:root:not([data-theme="light"]) .btn.primary:hover{color:#14171c}
 }
+/* 왼쪽 탭: 흔한 사이드바 목록. 선택한 탭은 본문과 같은 바탕에 굵은 글씨 */
+@media(min-width:800px){
+  .topbar{border-right:1px solid var(--line);box-shadow:none}
+  .tabs{background:none;padding:0;gap:2px}
+  .tabs button{height:36px;padding:0 10px;border:1px solid transparent;border-radius:6px;
+    font-size:14px;font-weight:600;color:var(--muted);box-shadow:none}
+  .tabs button:hover{background:var(--hover);color:var(--ink)}
+  .tabs button.on{background:var(--panel);border-color:var(--line);color:var(--ink);font-weight:800;box-shadow:none}
+}
+/* 휴대폰 아래 탭: 같은 회색 바탕, 선택한 탭은 굵은 글씨와 밑줄 */
 @media(max-width:799px){
-  .tabs{box-shadow:0 -7px 25px rgba(35,54,83,.12)}
-  .mobile-week-day{box-shadow:var(--shadow);border-color:var(--line)}
-  .mobile-week-head{background:color-mix(in srgb,var(--accent) 7%,var(--line2))}
+  .tabs,.tabs.mobile-expanded{background:var(--side);border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;
+    padding:0 4px env(safe-area-inset-bottom);gap:0}
+  .tabs button{height:52px;padding:0 5px;border-radius:0;background:none;font-weight:600;color:var(--muted);box-shadow:none}
+  .tabs button.on{background:none;color:var(--ink);font-weight:800;box-shadow:inset 0 -2px 0 var(--ink)}
+  .mobile-week-day{box-shadow:none;border-color:var(--line);border-radius:var(--r)}
+  .mobile-week-head{background:var(--line2)}
+  .mobile-week-lesson{box-shadow:none;background:color-mix(in srgb,var(--c) 12%,var(--panel))}
 }
 
 /* Teaching Diary wordmark */
@@ -610,13 +616,12 @@ th{background:color-mix(in srgb,var(--accent) 5%,var(--line2));color:var(--muted
 #rangeLabel{display:none!important}
 .wordmark{display:grid;justify-items:start;gap:0;padding:2px 0;line-height:1;text-align:left}
 .wordmark-teaching{display:block;width:100%;padding-bottom:7px;border-bottom:1px solid var(--line);
-  font-size:15px;line-height:1.05;letter-spacing:-.04em;color:#8a94a4;font-weight:800}
+  font-size:15px;line-height:1.05;letter-spacing:-.04em;color:var(--muted);font-weight:800}
 .subject-brand{position:relative;margin-top:15px}
-.wordmark-diary{display:block;position:relative;margin:0;padding:0 0 0 12px;border:0;background:transparent;
-  font-size:26px;line-height:1;letter-spacing:-.075em;color:#1d2a3e;font-weight:900;text-align:left;cursor:pointer}
-.wordmark-diary::before{content:"";position:absolute;left:0;top:1px;bottom:1px;width:4px;border-radius:3px;background:#1d2a3e}
+.wordmark-diary{display:block;position:relative;margin:0;padding:0;border:0;background:transparent;
+  font-size:26px;line-height:1;letter-spacing:-.075em;color:var(--ink);font-weight:900;text-align:left;cursor:pointer}
+.wordmark-diary::after{content:"▾";margin-left:5px;font-size:12px;letter-spacing:0;color:var(--muted);vertical-align:5px}
 .wordmark-diary:hover,.wordmark-diary[aria-expanded="true"]{color:var(--accent)}
-.wordmark-diary:hover::before,.wordmark-diary[aria-expanded="true"]::before{background:var(--accent)}
 .subject-menu{position:absolute;left:0;top:calc(100% + 8px);z-index:120;min-width:110px;padding:5px;
   border:1px solid var(--line);border-radius:10px;background:var(--panel);box-shadow:0 10px 28px rgba(35,54,83,.18)}
 .subject-menu[hidden]{display:none}
@@ -1028,7 +1033,7 @@ th{background:color-mix(in srgb,var(--accent) 5%,var(--line2));color:var(--muted
 
 <script>
 'use strict';
-const APP_VER = '2026-11-16a'; /* 화면에 표시되는 버전 */
+const APP_VER = '2026-12-02a'; /* 화면에 표시되는 버전 */
 const SHARE_TOKEN = new URLSearchParams(location.search).get('share') || '';
 /* 공유 링크로 열면 이 기기의 일지는 읽지도 쓰지도 않고, 공유 내용이 올 때까지 화면을 가린다. */
 if(SHARE_TOKEN) document.documentElement.classList.add('share-loading','share-mode');
